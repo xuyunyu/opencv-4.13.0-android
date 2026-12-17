@@ -16,26 +16,31 @@
 #include <google/protobuf/port_def.inc>
 
 PROTOBUF_PRAGMA_INIT_SEG
+
+namespace _pb = ::PROTOBUF_NAMESPACE_ID;
+namespace _pbi = _pb::internal;
+
 namespace opencv_tensorflow {
-constexpr VersionDef::VersionDef(
-  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : bad_consumers_()
-  , _bad_consumers_cached_byte_size_(0)
-  , producer_(0)
-  , min_consumer_(0){}
+PROTOBUF_CONSTEXPR VersionDef::VersionDef(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.bad_consumers_)*/{}
+  , /*decltype(_impl_._bad_consumers_cached_byte_size_)*/{0}
+  , /*decltype(_impl_.producer_)*/0
+  , /*decltype(_impl_.min_consumer_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
 struct VersionDefDefaultTypeInternal {
-  constexpr VersionDefDefaultTypeInternal()
-    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  PROTOBUF_CONSTEXPR VersionDefDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
   ~VersionDefDefaultTypeInternal() {}
   union {
     VersionDef _instance;
   };
 };
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT VersionDefDefaultTypeInternal _VersionDef_default_instance_;
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 VersionDefDefaultTypeInternal _VersionDef_default_instance_;
 }  // namespace opencv_tensorflow
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_versions_2eproto[1];
-static constexpr ::PROTOBUF_NAMESPACE_ID::EnumDescriptor const** file_level_enum_descriptors_versions_2eproto = nullptr;
-static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_versions_2eproto = nullptr;
+static ::_pb::Metadata file_level_metadata_versions_2eproto[1];
+static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_versions_2eproto = nullptr;
+static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_versions_2eproto = nullptr;
 
 const uint32_t TableStruct_versions_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   ~0u,  // no _has_bits_
@@ -44,16 +49,16 @@ const uint32_t TableStruct_versions_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::opencv_tensorflow::VersionDef, producer_),
-  PROTOBUF_FIELD_OFFSET(::opencv_tensorflow::VersionDef, min_consumer_),
-  PROTOBUF_FIELD_OFFSET(::opencv_tensorflow::VersionDef, bad_consumers_),
+  PROTOBUF_FIELD_OFFSET(::opencv_tensorflow::VersionDef, _impl_.producer_),
+  PROTOBUF_FIELD_OFFSET(::opencv_tensorflow::VersionDef, _impl_.min_consumer_),
+  PROTOBUF_FIELD_OFFSET(::opencv_tensorflow::VersionDef, _impl_.bad_consumers_),
 };
-static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
+static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::opencv_tensorflow::VersionDef)},
 };
 
-static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
-  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::opencv_tensorflow::_VersionDef_default_instance_),
+static const ::_pb::Message* const file_default_instances[] = {
+  &::opencv_tensorflow::_VersionDef_default_instance_._instance,
 };
 
 const char descriptor_table_protodef_versions_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -63,19 +68,21 @@ const char descriptor_table_protodef_versions_2eproto[] PROTOBUF_SECTION_VARIABL
   "tensorflow.frameworkB\016VersionsProtosP\001\370\001"
   "\001b\006proto3"
   ;
-static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_versions_2eproto_once;
-const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_versions_2eproto = {
-  false, false, 169, descriptor_table_protodef_versions_2eproto, "versions.proto",
-  &descriptor_table_versions_2eproto_once, nullptr, 0, 1,
-  schemas, file_default_instances, TableStruct_versions_2eproto::offsets,
-  file_level_metadata_versions_2eproto, file_level_enum_descriptors_versions_2eproto, file_level_service_descriptors_versions_2eproto,
+static ::_pbi::once_flag descriptor_table_versions_2eproto_once;
+const ::_pbi::DescriptorTable descriptor_table_versions_2eproto = {
+    false, false, 169, descriptor_table_protodef_versions_2eproto,
+    "versions.proto",
+    &descriptor_table_versions_2eproto_once, nullptr, 0, 1,
+    schemas, file_default_instances, TableStruct_versions_2eproto::offsets,
+    file_level_metadata_versions_2eproto, file_level_enum_descriptors_versions_2eproto,
+    file_level_service_descriptors_versions_2eproto,
 };
-PROTOBUF_ATTRIBUTE_WEAK const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable* descriptor_table_versions_2eproto_getter() {
+PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_versions_2eproto_getter() {
   return &descriptor_table_versions_2eproto;
 }
 
 // Force running AddDescriptors() at dynamic initialization time.
-PROTOBUF_ATTRIBUTE_INIT_PRIORITY static ::PROTOBUF_NAMESPACE_ID::internal::AddDescriptorsRunner dynamic_init_dummy_versions_2eproto(&descriptor_table_versions_2eproto);
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_versions_2eproto(&descriptor_table_versions_2eproto);
 namespace opencv_tensorflow {
 
 // ===================================================================
@@ -86,50 +93,56 @@ class VersionDef::_Internal {
 
 VersionDef::VersionDef(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
-  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned),
-  bad_consumers_(arena) {
-  SharedCtor();
-  if (!is_message_owned) {
-    RegisterArenaDtor(arena);
-  }
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
   // @@protoc_insertion_point(arena_constructor:opencv_tensorflow.VersionDef)
 }
 VersionDef::VersionDef(const VersionDef& from)
-  : ::PROTOBUF_NAMESPACE_ID::Message(),
-      bad_consumers_(from.bad_consumers_) {
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  VersionDef* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.bad_consumers_){from._impl_.bad_consumers_}
+    , /*decltype(_impl_._bad_consumers_cached_byte_size_)*/{0}
+    , decltype(_impl_.producer_){}
+    , decltype(_impl_.min_consumer_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  ::memcpy(&producer_, &from.producer_,
-    static_cast<size_t>(reinterpret_cast<char*>(&min_consumer_) -
-    reinterpret_cast<char*>(&producer_)) + sizeof(min_consumer_));
+  ::memcpy(&_impl_.producer_, &from._impl_.producer_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.min_consumer_) -
+    reinterpret_cast<char*>(&_impl_.producer_)) + sizeof(_impl_.min_consumer_));
   // @@protoc_insertion_point(copy_constructor:opencv_tensorflow.VersionDef)
 }
 
-inline void VersionDef::SharedCtor() {
-::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
-    reinterpret_cast<char*>(&producer_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&min_consumer_) -
-    reinterpret_cast<char*>(&producer_)) + sizeof(min_consumer_));
+inline void VersionDef::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.bad_consumers_){arena}
+    , /*decltype(_impl_._bad_consumers_cached_byte_size_)*/{0}
+    , decltype(_impl_.producer_){0}
+    , decltype(_impl_.min_consumer_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
 }
 
 VersionDef::~VersionDef() {
   // @@protoc_insertion_point(destructor:opencv_tensorflow.VersionDef)
-  if (GetArenaForAllocation() != nullptr) return;
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
   SharedDtor();
-  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
 inline void VersionDef::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.bad_consumers_.~RepeatedField();
 }
 
-void VersionDef::ArenaDtor(void* object) {
-  VersionDef* _this = reinterpret_cast< VersionDef* >(object);
-  (void)_this;
-}
-void VersionDef::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
-}
 void VersionDef::SetCachedSize(int size) const {
-  _cached_size_.Set(size);
+  _impl_._cached_size_.Set(size);
 }
 
 void VersionDef::Clear() {
@@ -138,23 +151,23 @@ void VersionDef::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  bad_consumers_.Clear();
-  ::memset(&producer_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&min_consumer_) -
-      reinterpret_cast<char*>(&producer_)) + sizeof(min_consumer_));
+  _impl_.bad_consumers_.Clear();
+  ::memset(&_impl_.producer_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.min_consumer_) -
+      reinterpret_cast<char*>(&_impl_.producer_)) + sizeof(_impl_.min_consumer_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
-const char* VersionDef::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+const char* VersionDef::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
   while (!ctx->Done(&ptr)) {
     uint32_t tag;
-    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    ptr = ::_pbi::ReadTag(ptr, &tag);
     switch (tag >> 3) {
       // int32 producer = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
-          producer_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          _impl_.producer_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -162,7 +175,7 @@ const char* VersionDef::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID:
       // int32 min_consumer = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
-          min_consumer_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          _impl_.min_consumer_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -210,18 +223,18 @@ uint8_t* VersionDef::_InternalSerialize(
   // int32 producer = 1;
   if (this->_internal_producer() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(1, this->_internal_producer(), target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(1, this->_internal_producer(), target);
   }
 
   // int32 min_consumer = 2;
   if (this->_internal_min_consumer() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(2, this->_internal_min_consumer(), target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(2, this->_internal_min_consumer(), target);
   }
 
   // repeated int32 bad_consumers = 3;
   {
-    int byte_size = _bad_consumers_cached_byte_size_.load(std::memory_order_relaxed);
+    int byte_size = _impl_._bad_consumers_cached_byte_size_.load(std::memory_order_relaxed);
     if (byte_size > 0) {
       target = stream->WriteInt32Packed(
           3, _internal_bad_consumers(), byte_size, target);
@@ -229,7 +242,7 @@ uint8_t* VersionDef::_InternalSerialize(
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
   }
   // @@protoc_insertion_point(serialize_to_array_end:opencv_tensorflow.VersionDef)
@@ -246,59 +259,54 @@ size_t VersionDef::ByteSizeLong() const {
 
   // repeated int32 bad_consumers = 3;
   {
-    size_t data_size = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      Int32Size(this->bad_consumers_);
+    size_t data_size = ::_pbi::WireFormatLite::
+      Int32Size(this->_impl_.bad_consumers_);
     if (data_size > 0) {
       total_size += 1 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
-            static_cast<int32_t>(data_size));
+        ::_pbi::WireFormatLite::Int32Size(static_cast<int32_t>(data_size));
     }
-    int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(data_size);
-    _bad_consumers_cached_byte_size_.store(cached_size,
+    int cached_size = ::_pbi::ToCachedSize(data_size);
+    _impl_._bad_consumers_cached_byte_size_.store(cached_size,
                                     std::memory_order_relaxed);
     total_size += data_size;
   }
 
   // int32 producer = 1;
   if (this->_internal_producer() != 0) {
-    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_producer());
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_producer());
   }
 
   // int32 min_consumer = 2;
   if (this->_internal_min_consumer() != 0) {
-    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_min_consumer());
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_min_consumer());
   }
 
-  return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
 const ::PROTOBUF_NAMESPACE_ID::Message::ClassData VersionDef::_class_data_ = {
-    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
     VersionDef::MergeImpl
 };
 const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*VersionDef::GetClassData() const { return &_class_data_; }
 
-void VersionDef::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to,
-                      const ::PROTOBUF_NAMESPACE_ID::Message& from) {
-  static_cast<VersionDef *>(to)->MergeFrom(
-      static_cast<const VersionDef &>(from));
-}
 
-
-void VersionDef::MergeFrom(const VersionDef& from) {
-// @@protoc_insertion_point(class_specific_merge_from_start:opencv_tensorflow.VersionDef)
-  GOOGLE_DCHECK_NE(&from, this);
+void VersionDef::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<VersionDef*>(&to_msg);
+  auto& from = static_cast<const VersionDef&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:opencv_tensorflow.VersionDef)
+  GOOGLE_DCHECK_NE(&from, _this);
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  bad_consumers_.MergeFrom(from.bad_consumers_);
+  _this->_impl_.bad_consumers_.MergeFrom(from._impl_.bad_consumers_);
   if (from._internal_producer() != 0) {
-    _internal_set_producer(from._internal_producer());
+    _this->_internal_set_producer(from._internal_producer());
   }
   if (from._internal_min_consumer() != 0) {
-    _internal_set_min_consumer(from._internal_min_consumer());
+    _this->_internal_set_min_consumer(from._internal_min_consumer());
   }
-  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
 void VersionDef::CopyFrom(const VersionDef& from) {
@@ -315,17 +323,17 @@ bool VersionDef::IsInitialized() const {
 void VersionDef::InternalSwap(VersionDef* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  bad_consumers_.InternalSwap(&other->bad_consumers_);
+  _impl_.bad_consumers_.InternalSwap(&other->_impl_.bad_consumers_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(VersionDef, min_consumer_)
-      + sizeof(VersionDef::min_consumer_)
-      - PROTOBUF_FIELD_OFFSET(VersionDef, producer_)>(
-          reinterpret_cast<char*>(&producer_),
-          reinterpret_cast<char*>(&other->producer_));
+      PROTOBUF_FIELD_OFFSET(VersionDef, _impl_.min_consumer_)
+      + sizeof(VersionDef::_impl_.min_consumer_)
+      - PROTOBUF_FIELD_OFFSET(VersionDef, _impl_.producer_)>(
+          reinterpret_cast<char*>(&_impl_.producer_),
+          reinterpret_cast<char*>(&other->_impl_.producer_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata VersionDef::GetMetadata() const {
-  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+  return ::_pbi::AssignDescriptors(
       &descriptor_table_versions_2eproto_getter, &descriptor_table_versions_2eproto_once,
       file_level_metadata_versions_2eproto[0]);
 }
@@ -333,7 +341,8 @@ void VersionDef::InternalSwap(VersionDef* other) {
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace opencv_tensorflow
 PROTOBUF_NAMESPACE_OPEN
-template<> PROTOBUF_NOINLINE ::opencv_tensorflow::VersionDef* Arena::CreateMaybeMessage< ::opencv_tensorflow::VersionDef >(Arena* arena) {
+template<> PROTOBUF_NOINLINE ::opencv_tensorflow::VersionDef*
+Arena::CreateMaybeMessage< ::opencv_tensorflow::VersionDef >(Arena* arena) {
   return Arena::CreateMessageInternal< ::opencv_tensorflow::VersionDef >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE

@@ -61,13 +61,13 @@ append_if_exist(Protobuf_SRCS
   ${PROTOBUF_ROOT}/src/google/protobuf/any_lite.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/arena.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/arenastring.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/arenaz_sampler.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/extension_set.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/generated_enum_util.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_table_driven_lite.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_tctable_lite.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/generated_enum_util.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_tctable_lite.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_util.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/implicit_weak_message.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/inlined_string_field.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/inlined_string_field.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/io/coded_stream.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/io/io_win32.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/io/strtod.cc
@@ -83,12 +83,12 @@ append_if_exist(Protobuf_SRCS
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/common.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/int128.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/status.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/stubs/statusor.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/stubs/statusor.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/stringpiece.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/stringprintf.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/structurally_valid.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/stubs/strutil.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/stubs/time.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/stubs/time.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/wire_format_lite.cc
 
 # libprotobuf
@@ -105,10 +105,9 @@ append_if_exist(Protobuf_SRCS
 #  ${PROTOBUF_ROOT}/src/google/protobuf/empty.pb.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/extension_set_heavy.cc
 #  ${PROTOBUF_ROOT}/src/google/protobuf/field_mask.pb.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_bases.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_bases.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_reflection.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_table_driven.cc
-#  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_tctable_full.cc
+  ${PROTOBUF_ROOT}/src/google/protobuf/generated_message_tctable_full.cc
 #  ${PROTOBUF_ROOT}/src/google/protobuf/io/gzip_stream.cc
 #  ${PROTOBUF_ROOT}/src/google/protobuf/io/printer.cc
   ${PROTOBUF_ROOT}/src/google/protobuf/io/tokenizer.cc

@@ -16,13 +16,17 @@
 #include <google/protobuf/port_def.inc>
 
 PROTOBUF_PRAGMA_INIT_SEG
+
+namespace _pb = ::PROTOBUF_NAMESPACE_ID;
+namespace _pbi = _pb::internal;
+
 namespace opencv_tensorflow {
 }  // namespace opencv_tensorflow
-static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_types_2eproto[1];
-static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_types_2eproto = nullptr;
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_types_2eproto[1];
+static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_types_2eproto = nullptr;
 const uint32_t TableStruct_types_2eproto::offsets[1] = {};
-static constexpr ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema* schemas = nullptr;
-static constexpr ::PROTOBUF_NAMESPACE_ID::Message* const* file_default_instances = nullptr;
+static constexpr ::_pbi::MigrationSchema* schemas = nullptr;
+static constexpr ::_pb::Message* const* file_default_instances = nullptr;
 
 const char descriptor_table_protodef_types_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\013types.proto\022\021opencv_tensorflow*\234\005\n\010Dat"
@@ -45,19 +49,21 @@ const char descriptor_table_protodef_types_2eproto[] PROTOBUF_SECTION_VARIABLE(p
   "_REF\020v\022\017\n\013DT_HALF_REF\020wB,\n\030org.tensorflo"
   "w.frameworkB\013TypesProtosP\001\370\001\001b\006proto3"
   ;
-static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_types_2eproto_once;
-const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_types_2eproto = {
-  false, false, 757, descriptor_table_protodef_types_2eproto, "types.proto",
-  &descriptor_table_types_2eproto_once, nullptr, 0, 0,
-  schemas, file_default_instances, TableStruct_types_2eproto::offsets,
-  nullptr, file_level_enum_descriptors_types_2eproto, file_level_service_descriptors_types_2eproto,
+static ::_pbi::once_flag descriptor_table_types_2eproto_once;
+const ::_pbi::DescriptorTable descriptor_table_types_2eproto = {
+    false, false, 757, descriptor_table_protodef_types_2eproto,
+    "types.proto",
+    &descriptor_table_types_2eproto_once, nullptr, 0, 0,
+    schemas, file_default_instances, TableStruct_types_2eproto::offsets,
+    nullptr, file_level_enum_descriptors_types_2eproto,
+    file_level_service_descriptors_types_2eproto,
 };
-PROTOBUF_ATTRIBUTE_WEAK const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable* descriptor_table_types_2eproto_getter() {
+PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_types_2eproto_getter() {
   return &descriptor_table_types_2eproto;
 }
 
 // Force running AddDescriptors() at dynamic initialization time.
-PROTOBUF_ATTRIBUTE_INIT_PRIORITY static ::PROTOBUF_NAMESPACE_ID::internal::AddDescriptorsRunner dynamic_init_dummy_types_2eproto(&descriptor_table_types_2eproto);
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_types_2eproto(&descriptor_table_types_2eproto);
 namespace opencv_tensorflow {
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* DataType_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_types_2eproto);
