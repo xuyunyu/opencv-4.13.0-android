@@ -498,7 +498,7 @@ void NetImplOpenVINO::initBackend(const std::vector<LayerPin>& blobsToKeep_)
         addNgraphOutputs(ld);
     }
 
-    // User may choose to return only intermediate blobs but not network's result (see Test_TFLite.max_unpooling)
+    // User may choose to return only intermediate blobs but not network's result (see max_unpooling tests)
     // Such layers should not be skipped when forwardLayer is called.
     // Also, perform a sanity check that there is no double inferred networks (a single skip=false per unique net instance)
     std::set<Ptr<InfEngineNgraphNet>> uniqueNets;

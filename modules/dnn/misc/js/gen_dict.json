@@ -2,8 +2,8 @@
     "whitelist":
     {
         "dnn_Net": ["setInput", "forward", "setPreferableBackend","getUnconnectedOutLayersNames"],
-        "": ["readNetFromCaffe", "readNetFromTensorflow", "readNetFromTorch", "readNetFromDarknet",
-            "readNetFromONNX", "readNetFromTFLite", "readNet", "blobFromImage"]
+        "": ["readNetFromCaffe", "readNetFromTorch", "readNetFromDarknet",
+            "readNetFromONNX", "readNet", "blobFromImage"]
     },
     "namespace_prefix_override":
     {

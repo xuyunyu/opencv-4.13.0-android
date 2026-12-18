@@ -51,6 +51,7 @@ public:
             inpPath = _tf("layers/" + (useCommonInputBlob ? "blob" : basename + ".input"));
             outPath =  _tf("layers/" + basename);
         }
+#if 0  // model format not supported in this build
         else if (importer == "TensorFlow")
         {
             String netPath = _tf("tensorflow/" + basename + "_net.pb");
@@ -60,6 +61,7 @@ public:
             inpPath = _tf("tensorflow/" + basename + "_in");
             outPath = _tf("tensorflow/" + basename + "_out");
         }
+#endif  // 0
         else if (importer == "ONNX")
         {
             String onnxmodel = _tf("onnx/models/" + basename + ".onnx");
@@ -501,8 +503,8 @@ TEST_P(Test_Int8_layers, Eltwise)
 
     testLayer("conv_2_inps", "Caffe", 0.0086, 0.0232, 2, 1, true, false);
     testLayer("eltwise_sub", "TensorFlow", 0.015, 0.047);
-    testLayer("eltwise_add_vec", "TensorFlow", 0.037, backend == DNN_BACKEND_INFERENCE_ENGINE_NGRAPH ? 0.24 : 0.21); // tflite 0.0095, 0.0365
-    testLayer("eltwise_mul_vec", "TensorFlow", 0.173, 1.14); // tflite 0.0028, 0.017
+    testLayer("eltwise_add_vec", "TensorFlow", 0.037, backend == DNN_BACKEND_INFERENCE_ENGINE_NGRAPH ? 0.24 : 0.21);
+    testLayer("eltwise_mul_vec", "TensorFlow", 0.173, 1.14);
     testLayer("channel_broadcast", "TensorFlow", 0.0025, 0.0063);
     testLayer("split_equals", "TensorFlow", backend == DNN_BACKEND_INFERENCE_ENGINE_NGRAPH ? 0.021 : 0.02, 0.065);
     testLayer("mul", "ONNX", 0.0039, 0.014);
@@ -954,6 +956,7 @@ TEST_P(Test_Int8_nets, MobileNet_SSD)
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
 
+#if 0  // model format not supported in this build
 TEST_P(Test_Int8_nets, MobileNet_v1_SSD)
 {
     if (target == DNN_TARGET_OPENCL_FP16 && !ocl::Device::getDefault().isIntel())
@@ -971,7 +974,9 @@ TEST_P(Test_Int8_nets, MobileNet_v1_SSD)
     float confThreshold = 0.5, scoreDiff = 0.034, iouDiff = 0.13;
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
+#endif  // 0
 
+#if 0  // model format not supported in this build
 TEST_P(Test_Int8_nets, MobileNet_v1_SSD_PPN)
 {
     if (target == DNN_TARGET_OPENCL_FP16 && !ocl::Device::getDefault().isIntel())
@@ -989,7 +994,9 @@ TEST_P(Test_Int8_nets, MobileNet_v1_SSD_PPN)
     float confThreshold = 0.51, scoreDiff = 0.05, iouDiff = 0.06;
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
+#endif  // 0
 
+#if 0  // model format not supported in this build
 TEST_P(Test_Int8_nets, Inception_v2_SSD)
 {
     if (target == DNN_TARGET_OPENCL_FP16 && !ocl::Device::getDefault().isIntel())
@@ -1013,6 +1020,7 @@ TEST_P(Test_Int8_nets, Inception_v2_SSD)
     float confThreshold = 0.5, scoreDiff = 0.0114, iouDiff = 0.22;
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
+#endif  // 0
 
 TEST_P(Test_Int8_nets, opencv_face_detector)
 {
@@ -1039,6 +1047,7 @@ TEST_P(Test_Int8_nets, opencv_face_detector)
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
 
+#if 0  // model format not supported in this build
 TEST_P(Test_Int8_nets, EfficientDet)
 {
     if (cvtest::skipUnstableTests)
@@ -1075,7 +1084,9 @@ TEST_P(Test_Int8_nets, EfficientDet)
         testDetectionNet(net, blob, ref, 0.85, scoreDiff, iouDiff, false);
     }
 }
+#endif  // 0
 
+#if 0  // model format not supported in this build
 TEST_P(Test_Int8_nets, FasterRCNN_resnet50)
 {
     applyTestTag(
@@ -1103,7 +1114,9 @@ TEST_P(Test_Int8_nets, FasterRCNN_resnet50)
     float confThreshold = 0.8, scoreDiff = 0.05, iouDiff = 0.15;
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
+#endif  // 0
 
+#if 0  // model format not supported in this build
 TEST_P(Test_Int8_nets, FasterRCNN_inceptionv2)
 {
     applyTestTag(
@@ -1131,6 +1144,7 @@ TEST_P(Test_Int8_nets, FasterRCNN_inceptionv2)
     float confThreshold = 0.5, scoreDiff = 0.21, iouDiff = 0.1;
     testDetectionNet(net, blob, ref, confThreshold, scoreDiff, iouDiff);
 }
+#endif  // 0
 
 TEST_P(Test_Int8_nets, FasterRCNN_vgg16)
 {

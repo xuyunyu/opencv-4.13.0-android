@@ -474,9 +474,6 @@ OCV_OPTION(WITH_OBSENSOR "Include obsensor support (Orbbec 3D Cameras)" ON
 OCV_OPTION(WITH_CANN "Include CANN support" OFF
   VISIBLE_IF TRUE
   VERIFY HAVE_CANN)
-OCV_OPTION(WITH_FLATBUFFERS "Include Flatbuffers support (required by DNN/TFLite importer)" ON
-  VISIBLE_IF TRUE
-  VERIFY HAVE_FLATBUFFERS)
 OCV_OPTION(WITH_ZLIB_NG "Use zlib-ng instead of zlib" OFF
   VISIBLE_IF TRUE
   VERIFY HAVE_ZLIB_NG)
@@ -817,7 +814,6 @@ include(cmake/OpenCVFindLibsVideo.cmake)
 include(cmake/OpenCVFindLibsPerf.cmake)
 include(cmake/OpenCVFindLAPACK.cmake)
 include(cmake/OpenCVFindProtobuf.cmake)
-include(cmake/OpenCVDetectFlatbuffers.cmake)
 if(WITH_TIMVX)
   include(cmake/OpenCVFindTIMVX.cmake)
 endif()

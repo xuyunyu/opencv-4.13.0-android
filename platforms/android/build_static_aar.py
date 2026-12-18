@@ -93,8 +93,6 @@ def convert_deps_list_to_prefab(linked_libs, opencv_libs, external_libs):
         elif lib == "ocv.3rdparty.android_mediandk":
             prefab_linked_libs += ["-landroid", "-llog", "-lmediandk"]
             print("Warning: manualy handled ocv.3rdparty.android_mediandk dependency")
-        elif lib == "ocv.3rdparty.flatbuffers":
-            print("Warning: manualy handled ocv.3rdparty.flatbuffers dependency")
         elif lib.startswith("ocv.3rdparty"):
             raise Exception("Unknown lib " + lib)
         else:
